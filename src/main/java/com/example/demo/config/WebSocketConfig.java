@@ -23,6 +23,8 @@ public class WebSocketConfig implements WebSocketMessageBrokerConfigurer{
     public void registerStompEndpoints(StompEndpointRegistry registry){
         // 3. Register the "Doorway" where clients will connect
 //         // We use SockJS as a fallback for browsers that don't support raw WebSockets
-        registry.addEndpoint("/chat-socket").withSockJS();
+        registry.addEndpoint("/chat-socket")
+            .setAllowedOriginPatterns("*")
+            .withSockJS();
     }
 }
